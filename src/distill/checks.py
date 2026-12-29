@@ -58,7 +58,7 @@ def commit_message(s: str) -> bool:
     first = s.strip().splitlines()[0] if s.strip() else ""
     return (
         0 < len(first) <= 72
-        and not first.startswith(("#", "*", "`", "-"))
+        and not first.startswith(("#", "*", "`", "-", "~~~"))
         and not COMMIT_MESSAGE_PREAMBLE.match(first)
     )
 

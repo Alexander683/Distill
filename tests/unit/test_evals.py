@@ -69,6 +69,12 @@ def test_gate_fails_just_past_each_threshold(change, reason):
         ("x" * 73, False),
         ("**feat**: add thing", False),
         ("# Summary", False),
+        ("~~~\nfix: handle empty input\n~~~", False),
+        ("\n  ~~~text\nfix: handle empty input\n~~~", False),
+        ("~~~~text\nfix: handle empty input\n~~~~", False),
+        ("~5% faster startup", True),
+        ("~~draft~~", True),
+        ("Fix parser\n\n~~~text\nexample\n~~~", True),
         ("", False),
     ],
 )
