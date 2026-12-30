@@ -35,7 +35,11 @@ def serve(app):
         t.join(5)
 
 
-def test_chunks_arrive_before_reply_ends(tmp_path):
+def test_chunks_arrive_before_reply_ends(tmp_path, monkeypatch):
+    for var in ("HTTP_PROXY", "http_proxy", "HTTPS_PROXY", "https_proxy", "ALL_PROXY", "all_proxy"):
+        monkeypatch.delenv(var, raising=False)
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1,localhost")
+    monkeypatch.setenv("no_proxy", "127.0.0.1,localhost")
     go = threading.Event()
 
     async def messages(req):
