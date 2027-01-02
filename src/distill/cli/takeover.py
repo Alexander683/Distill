@@ -172,7 +172,10 @@ def export(
     task: str,
     to: Path = typer.Option(None, "--out", "-o", help="Directory to write (default: ./<task>-model)"),
 ) -> None:
-    """Write the trained model to a directory for use elsewhere (mlx-lm, or transformers on Linux)."""
+    """Write the trained model to a directory for use elsewhere (mlx-lm, or transformers on Linux).
+
+    For a live task, writes its approved run even if a newer run exists; otherwise writes the latest finished run.
+    """
     from distill import engine
 
     db = store.connect()

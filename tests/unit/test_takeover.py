@@ -480,6 +480,16 @@ def test_export_without_approval_uses_latest_run(env, monkeypatch, tmp_path):
     assert done == ["/a2"]
 
 
+def test_export_help_explains_which_run_is_written():
+    result = R.invoke(app, ["export", "--help"])
+    assert result.exit_code == 0, result.output
+    text = " ".join(Text.from_ansi(result.output).plain.split()).lower()
+    assert "approved run" in text and "live" in text
+    assert "latest finished run" in text
+    assert "mlx-lm" in text and "transformers" in text
+    assert "--out" in text
+
+
 def test_run_allows_answers_as_long_as_the_eval_did(env, monkeypatch):
     import json
 
